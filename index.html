@@ -1,0 +1,940 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hendrik Jürges — Professor of Health Economics</title>
+  <style>
+    /* ── Reset & Base ── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Georgia', 'Times New Roman', serif;
+      font-size: 16px;
+      line-height: 1.7;
+      color: #2d2d2d;
+      background: #f5f5f3;
+    }
+
+    /* ── Typography ── */
+    h1, h2, h3, h4, nav { font-family: 'Helvetica Neue', Arial, sans-serif; }
+    a { color: #1a5276; text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    /* ── Navigation ── */
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: #1a3050;
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 0;
+      box-shadow: 0 2px 8px rgba(0,0,0,.35);
+    }
+    nav a {
+      color: #d6e4f0;
+      padding: 14px 18px;
+      font-size: .85rem;
+      font-weight: 600;
+      letter-spacing: .06em;
+      text-transform: uppercase;
+      transition: background .2s, color .2s;
+    }
+    nav a:hover { background: #2471a3; color: #fff; text-decoration: none; }
+
+    /* ── Hero Header ── */
+    header {
+      background: linear-gradient(135deg, #1a3050 0%, #21618c 60%, #2e86c1 100%);
+      color: #fff;
+      padding: 56px 24px 52px;
+      text-align: center;
+    }
+    .profile-photo {
+      width: 150px;
+      height: 150px;
+      border-radius: 50%;
+      object-fit: cover;
+      object-position: center top;
+      border: 4px solid rgba(255,255,255,.45);
+      box-shadow: 0 4px 20px rgba(0,0,0,.4);
+      margin-bottom: 22px;
+    }
+    header h1 {
+      font-size: clamp(2rem, 5vw, 3.2rem);
+      font-weight: 300;
+      letter-spacing: .04em;
+      margin-bottom: 10px;
+    }
+    header h1 strong { font-weight: 700; }
+    header .subtitle {
+      font-size: 1.05rem;
+      color: #aed6f1;
+      margin-bottom: 6px;
+    }
+    header .institution {
+      font-size: 1rem;
+      color: #85c1e9;
+      margin-bottom: 28px;
+    }
+    .header-links {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-top: 8px;
+    }
+    .header-links a {
+      background: rgba(255,255,255,.15);
+      color: #d6eaf8;
+      border: 1px solid rgba(255,255,255,.3);
+      border-radius: 4px;
+      padding: 7px 18px;
+      font-family: 'Helvetica Neue', Arial, sans-serif;
+      font-size: .82rem;
+      font-weight: 600;
+      letter-spacing: .05em;
+      text-transform: uppercase;
+      transition: background .2s;
+    }
+    .header-links a:hover { background: rgba(255,255,255,.28); text-decoration: none; }
+
+    /* ── Layout ── */
+    .container {
+      max-width: 880px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* ── Sections ── */
+    section {
+      background: #fff;
+      margin: 36px auto;
+      max-width: 880px;
+      border-radius: 6px;
+      box-shadow: 0 1px 6px rgba(0,0,0,.09);
+      overflow: hidden;
+    }
+    .section-header {
+      background: #1a3050;
+      color: #fff;
+      padding: 18px 32px;
+    }
+    .section-header h2 {
+      font-size: 1.1rem;
+      font-weight: 600;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+    }
+    .section-body { padding: 28px 32px; }
+
+    /* ── Contact Grid ── */
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px 40px;
+    }
+    @media (max-width: 580px) { .contact-grid { grid-template-columns: 1fr; } }
+    .contact-item { display: flex; align-items: flex-start; gap: 10px; }
+    .contact-label {
+      font-family: 'Helvetica Neue', Arial, sans-serif;
+      font-size: .75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: .07em;
+      color: #7f8c8d;
+      min-width: 52px;
+      padding-top: 2px;
+    }
+    .contact-value { font-size: .95rem; }
+
+    /* ── Research Pills ── */
+    .pill-list { display: flex; flex-wrap: wrap; gap: 10px; }
+    .pill {
+      background: #d6eaf8;
+      color: #1a5276;
+      border-radius: 20px;
+      padding: 6px 18px;
+      font-family: 'Helvetica Neue', Arial, sans-serif;
+      font-size: .88rem;
+      font-weight: 600;
+    }
+
+    /* ── Timeline ── */
+    .timeline { list-style: none; }
+    .timeline li {
+      display: grid;
+      grid-template-columns: 105px 1fr;
+      gap: 0 20px;
+      padding: 10px 0;
+      border-bottom: 1px solid #f0f0f0;
+    }
+    .timeline li:last-child { border-bottom: none; }
+    .tl-year {
+      font-family: 'Helvetica Neue', Arial, sans-serif;
+      font-size: .82rem;
+      font-weight: 700;
+      color: #2471a3;
+      padding-top: 2px;
+      white-space: nowrap;
+    }
+    .tl-content { font-size: .95rem; }
+    .tl-content em { color: #555; }
+    @media (max-width: 520px) {
+      .timeline li { grid-template-columns: 1fr; }
+      .tl-year { margin-bottom: 2px; }
+    }
+
+    /* ── Publications ── */
+    .pub-year-group { margin-bottom: 28px; }
+    .pub-year-label {
+      font-family: 'Helvetica Neue', Arial, sans-serif;
+      font-size: 1rem;
+      font-weight: 700;
+      color: #1a3050;
+      border-bottom: 2px solid #2471a3;
+      padding-bottom: 4px;
+      margin-bottom: 12px;
+    }
+    .pub-list { list-style: none; }
+    .pub-list li {
+      padding: 8px 0 8px 18px;
+      border-bottom: 1px solid #f5f5f5;
+      font-size: .93rem;
+      position: relative;
+      line-height: 1.6;
+    }
+    .pub-list li:last-child { border-bottom: none; }
+    .pub-list li::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 16px;
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: #2471a3;
+    }
+    .pub-journal { font-style: italic; color: #444; }
+    .pub-note {
+      display: inline-block;
+      background: #fdebd0;
+      color: #784212;
+      border-radius: 3px;
+      font-size: .75rem;
+      font-weight: 600;
+      padding: 1px 7px;
+      margin-left: 6px;
+      vertical-align: middle;
+    }
+
+    /* ── Collapsible pub section ── */
+    .toggle-btn {
+      background: none;
+      border: 1px solid #aed6f1;
+      border-radius: 4px;
+      color: #1a5276;
+      cursor: pointer;
+      font-family: 'Helvetica Neue', Arial, sans-serif;
+      font-size: .8rem;
+      font-weight: 600;
+      padding: 5px 14px;
+      margin-bottom: 20px;
+      letter-spacing: .04em;
+      transition: background .2s;
+    }
+    .toggle-btn:hover { background: #d6eaf8; }
+    .collapsible { display: none; }
+    .collapsible.open { display: block; }
+
+    /* ── Reviewer list ── */
+    .reviewer-group { margin-bottom: 18px; }
+    .reviewer-group h4 {
+      font-family: 'Helvetica Neue', Arial, sans-serif;
+      font-size: .82rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: .06em;
+      color: #7f8c8d;
+      margin-bottom: 6px;
+    }
+    .reviewer-row { display: flex; gap: 12px; margin-bottom: 4px; font-size: .93rem; }
+    .rev-range {
+      font-family: 'Helvetica Neue', Arial, sans-serif;
+      font-size: .8rem;
+      font-weight: 700;
+      color: #2471a3;
+      min-width: 38px;
+      padding-top: 2px;
+    }
+
+    /* ── Funding ── */
+    .funding-list { list-style: none; }
+    .funding-list li {
+      display: grid;
+      grid-template-columns: 55px 1fr;
+      gap: 0 16px;
+      padding: 9px 0;
+      border-bottom: 1px solid #f0f0f0;
+      font-size: .93rem;
+    }
+    .funding-list li:last-child { border-bottom: none; }
+    .fund-year {
+      font-family: 'Helvetica Neue', Arial, sans-serif;
+      font-size: .82rem;
+      font-weight: 700;
+      color: #2471a3;
+      padding-top: 2px;
+    }
+
+    /* ── Teaching ── */
+    .teach-level { margin-bottom: 22px; }
+    .teach-level h4 {
+      font-family: 'Helvetica Neue', Arial, sans-serif;
+      font-size: .82rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: .07em;
+      color: #2471a3;
+      margin-bottom: 8px;
+      padding-bottom: 4px;
+      border-bottom: 1px solid #d6eaf8;
+    }
+    .teach-list { list-style: none; display: flex; flex-wrap: wrap; gap: 6px; }
+    .teach-list li {
+      background: #f0f8ff;
+      border: 1px solid #d6eaf8;
+      border-radius: 3px;
+      font-size: .88rem;
+      padding: 4px 12px;
+    }
+    .teach-list li em { color: #888; font-size: .82rem; }
+
+    /* ── Footer ── */
+    footer {
+      text-align: center;
+      padding: 32px 20px;
+      font-family: 'Helvetica Neue', Arial, sans-serif;
+      font-size: .8rem;
+      color: #999;
+    }
+    footer a { color: #aaa; }
+  </style>
+</head>
+<body>
+
+<!-- Navigation -->
+<nav>
+  <a href="#about">About</a>
+  <a href="#research">Research</a>
+  <a href="#career">Career</a>
+  <a href="#publications">Publications</a>
+  <a href="#activities">Activities</a>
+  <a href="#funding">Funding</a>
+  <a href="#teaching">Teaching</a>
+  <a href="#contact">Contact</a>
+</nav>
+
+<!-- Hero -->
+<header id="about">
+  <img src="20250301_152950_klein.jpg" alt="Hendrik Jürges" class="profile-photo" />
+  <h1><strong>Hendrik Jürges</strong></h1>
+  <p class="subtitle">Full Professor (W3) of Health Economics</p>
+  <p class="institution">Schumpeter School of Business and Economics &mdash; University of Wuppertal</p>
+  <div class="header-links">
+    <a href="mailto:juerges@uni-wuppertal.de">Email</a>
+    <a href="http://juerges.wiwi.uni-wuppertal.de" target="_blank">University Page</a>
+    <a href="http://ideas.repec.org/e/pju13.html" target="_blank">RePEC Profile</a>
+  </div>
+</header>
+
+<!-- Research Areas -->
+<section id="research">
+  <div class="section-header"><h2>Research Areas</h2></div>
+  <div class="section-body">
+    <div class="pill-list">
+      <span class="pill">Applied Econometrics</span>
+      <span class="pill">Health Economics</span>
+      <span class="pill">Education Economics</span>
+    </div>
+  </div>
+</section>
+
+<!-- Academic Career -->
+<section id="career">
+  <div class="section-header"><h2>Academic Career</h2></div>
+  <div class="section-body">
+    <ul class="timeline">
+      <li>
+        <span class="tl-year">2010 – today</span>
+        <span class="tl-content">Full Professor (W3) in Health Economics, <em>University of Wuppertal</em></span>
+      </li>
+      <li>
+        <span class="tl-year">2009 – 2010</span>
+        <span class="tl-content">Full Professor (W3) in Empirical Health Economics, <em>University of Mannheim</em></span>
+      </li>
+      <li>
+        <span class="tl-year">2007 – 2008</span>
+        <span class="tl-content">Teaching Appointment in Statistics and Econometrics, <em>TU Darmstadt</em></span>
+      </li>
+      <li>
+        <span class="tl-year">2002 – 2010</span>
+        <span class="tl-content">Deputy Coordinator, Survey of Health, Ageing, and Retirement in Europe (SHARE)</span>
+      </li>
+      <li>
+        <span class="tl-year">2002 – 2010</span>
+        <span class="tl-content">Head of Research Unit, Mannheim Research Institute for the Economics of Aging (MEA), <em>University of Mannheim</em></span>
+      </li>
+      <li>
+        <span class="tl-year">2002 – 2008</span>
+        <span class="tl-content">Assistant Professor (C1, A13), Department of Economics, <em>University of Mannheim</em></span>
+      </li>
+      <li>
+        <span class="tl-year">1998 – 2001</span>
+        <span class="tl-content">Researcher and Assistant Professor, Department of Economics, <em>University of Dortmund</em></span>
+      </li>
+    </ul>
+
+    <h3 style="font-size:1rem; margin: 28px 0 14px; font-family:'Helvetica Neue',Arial,sans-serif; color:#1a3050;">Academic Education</h3>
+    <ul class="timeline">
+      <li>
+        <span class="tl-year">2006</span>
+        <span class="tl-content">Habilitation in Economics, <em>University of Mannheim</em>. Thesis: <em>Essays in Education and Health Economics</em>. Advisors: Axel Börsch-Supan, Eberhard Wille, Alberto Holly</span>
+      </li>
+      <li>
+        <span class="tl-year">2000</span>
+        <span class="tl-content">Ph.D. in Economics, <em>University of Dortmund</em>. Thesis: <em>Private Intergenerational Transfers</em> (in German). Advisors: Wolfram F. Richter, Notburga Ott</span>
+      </li>
+      <li>
+        <span class="tl-year">1992 – 1993</span>
+        <span class="tl-content">Studies of Economics, <em>Trinity College Dublin</em></span>
+      </li>
+      <li>
+        <span class="tl-year">1989 – 1995</span>
+        <span class="tl-content">Studies of Economics, Statistics, and Sociology, <em>University of Cologne</em>. Degree: Diplom-Volkswirt sozialwissenschaftlicher Richtung. Thesis: <em>Family Migration Decisions</em> (in German). Advisor: Jürgen Friedrichs</span>
+      </li>
+    </ul>
+  </div>
+</section>
+
+<!-- Publications -->
+<section id="publications">
+  <div class="section-header"><h2>Publications</h2></div>
+  <div class="section-body">
+
+    <h3 style="font-family:'Helvetica Neue',Arial,sans-serif; font-size:.95rem; font-weight:700; color:#1a3050; margin-bottom:20px; text-transform:uppercase; letter-spacing:.06em;">Papers in Peer-Reviewed Journals</h3>
+
+    <!-- 2025 -->
+    <div class="pub-year-group">
+      <div class="pub-year-label">2025</div>
+      <ul class="pub-list">
+        <li>Childhood IQ and adolescent health behavior (with R. Khanam). <span class="pub-journal">SSM-Population Health</span> 2025, 101887</li>
+        <li>The excess Medicare costs of long-term medical condition or disability: A longitudinal population-based study of Australian children (with K. Ahmad, R. Khanam, B. Keating, SA Keramat, R. Hashmi, E. Kabir). <span class="pub-journal">Disability and Health Journal</span>, 101971</li>
+        <li>Social security and retirement around the world: lessons from a long-term collaboration (with C. Coile, D. Wise, A. Börsch-Supan et al.). <span class="pub-journal">Journal of Pension Economics and Finance</span> (2025), 24, 8–30</li>
+      </ul>
+    </div>
+
+    <!-- 2023 -->
+    <div class="pub-year-group">
+      <div class="pub-year-label">2023</div>
+      <ul class="pub-list">
+        <li>The Healthcare Cost Burden of Asthma in Children: A Longitudinal Population-Based Study (with K. Ahmad, R. Khanam, E. Kabir). <span class="pub-journal">Value in Health</span> 26 (8) 2023, 1201–1209</li>
+        <li>Causal Effect of Tooth Loss on Cardiovascular Diseases (with Y. Matsuyama, S. Listl). <span class="pub-journal">Journal of Dental Research</span> 102 (1) 2023, 37–44</li>
+        <li>FDA approval, clinical trial evidence, efficacy, epidemiology, and price for non-orphan and ultra-rare, rare, and common orphan cancer drug indications: cross sectional analysis (with T. Michaeli, D. Michaeli). <span class="pub-journal">The BMJ</span> 2023;381:e073242</li>
+        <li>Gesundheitsdaten: Von Nachbarländern lernen (with M. Fischer, S. Mangelsdorf, S. Reif, H. Ullrich, A. Wuppermann). <span class="pub-journal">Wirtschaftsdienst</span> 103 (11) 2023, 737–740</li>
+      </ul>
+    </div>
+
+    <!-- 2022 -->
+    <div class="pub-year-group">
+      <div class="pub-year-label">2022</div>
+      <ul class="pub-list">
+        <li>Melting pot kindergarten: The effect of linguistic diversity in early education (with A. Makles, A. Nahgavi, K. Schneider). <span class="pub-journal">Labour Economics</span> 75 (2022), 102119</li>
+        <li>Cohort at risk: long-term consequences of conflict for child school achievement (with L. Stella, S. Hallaq, A. Schwarz). <span class="pub-journal">Journal of Population Economics</span> 35 (2022), 1–43</li>
+        <li>Does compulsory schooling affect health? Evidence from ambulatory claims data (with T. Begerow). <span class="pub-journal">European Journal of Health Economics</span> 23 (2022), 953–968</li>
+      </ul>
+    </div>
+
+    <!-- 2021 -->
+    <div class="pub-year-group">
+      <div class="pub-year-label">2021</div>
+      <ul class="pub-list">
+        <li>Adolescents' time allocation and skill production (with R. Khanam). <span class="pub-journal">Economics of Education Review</span> 85 (2021), 102178</li>
+        <li>Causal effect of tooth loss on depression: Evidence from a population-wide natural experiment in the United States (with Y. Matsuyama, M. Dewey, S. Listl). <span class="pub-journal">Epidemiology and Psychiatric Sciences</span> 30 (2021): e38</li>
+        <li>The effects of audits and fines on upcoding in neonatology (with M. Gross, D. Wiesen). <span class="pub-journal">Health Economics</span> 30 (2021) 8, 1978–1986</li>
+        <li>Cognitive Profile Patterns Are Affected by Measurement Precision (with S. Cahan, J. Hannin). <span class="pub-journal">Journal of Education and Development</span> 5 (2021) 1, 102–110</li>
+        <li>Prenatal exposure to the German food crisis 1944–1948 and health after 65 years (with T. Kopetsch). <span class="pub-journal">Economics and Human Biology</span> 40 (2021), 100952</li>
+      </ul>
+    </div>
+
+    <!-- 2020 -->
+    <div class="pub-year-group">
+      <div class="pub-year-label">2020</div>
+      <ul class="pub-list">
+        <li>Cognitive ability and teen smoking (with S. Meyer). <span class="pub-journal">European Journal of Health Economics</span>, 21 (2020), 287–296</li>
+        <li>Conflict Intensity and Birth Outcomes – Evidence from the West Bank (with F. Westermaier). <span class="pub-journal">The B.E. Journal of Economic Analysis &amp; Policy</span> 20 (2020) 2, 1–8</li>
+      </ul>
+    </div>
+
+    <!-- 2019 -->
+    <div class="pub-year-group">
+      <div class="pub-year-label">2019</div>
+      <ul class="pub-list">
+        <li>Educational differences in smoking: selection versus causation (with S. Meyer). <span class="pub-journal">Journal of Economics and Statistics (Jahrbücher für Nationalökonomie und Statistik)</span>, Vol. 240/4 – 2020, 467–492</li>
+        <li>Child mental health and cognitive development: Evidence from the West Bank (with A. Schwarz, S. Cahan, Z. Abdeen). <span class="pub-journal">Empirica</span> 46 (2019), 423–442</li>
+        <li>Patients' self-reported measures of oral health – a validation study on basis of oral health questions used in a large multi-country survey for populations aged 50+ (with C. Sekundo, C. Stock, S. Listl). <span class="pub-journal">Gerodontology</span> 36 (2) 2019, 171–179</li>
+        <li>The Causal Effect of Education on Tooth Loss: Evidence From United Kingdom Schooling Reforms (with Y. Matsuyama, S. Listl). <span class="pub-journal">American Journal of Epidemiology</span>, 188 (1) 2019, 87–95</li>
+        <li>Dishonesty in healthcare practice: A behavioral experiment on upcoding in neonatology (with H. Hennig-Schmidt, D. Wiesen). <span class="pub-journal">Health Economics</span> 28 (3) 2019, 319–338</li>
+        <li>Student's SES and the Effect of Schooling on Cognitive Development (with S. Cahan, D. Jabr, Z. Abdeen). <span class="pub-journal">Journal of Education and Human Development</span> 8 (2019) 4, 199–209</li>
+      </ul>
+    </div>
+
+    <!-- 2018 -->
+    <div class="pub-year-group">
+      <div class="pub-year-label">2018</div>
+      <ul class="pub-list">
+        <li>Gain a child, lose a tooth? Using natural experiments to distinguish between fact and fiction (with F. Gabel, K.E. Kruk, S. Listl). <span class="pub-journal">Journal of Epidemiology and Community Health</span> 72 (2018), 552–556</li>
+        <li>Childhood socioeconomic conditions and teeth in older adulthood: Evidence from SHARE wave 5 (with S. Listl et al.). <span class="pub-journal">Community Dentistry and Oral Epidemiology</span> 46 (1) 2018, 78–87</li>
+        <li>The Association Between Political Violence and the Connection Between Bullying and Suicidality Among Palestinian Youth (with Z. Abdeen, A. Brunstein-Klomek et al.). <span class="pub-journal">Suicide and Life-threatening Behavior</span> 48 (1) 2018, 95–104</li>
+      </ul>
+    </div>
+
+    <!-- 2017 -->
+    <div class="pub-year-group">
+      <div class="pub-year-label">2017</div>
+      <ul class="pub-list">
+        <li>Self-rated health and all-cause and cause-specific mortality of older adults: Individual data meta-analysis of prospective cohort studies in the CHANCES Consortium (with C. Bamia et al.). <span class="pub-journal">Maturitas</span> 103 (2017) 37–44</li>
+        <li>Financial incentives, timing of births, and infant health: a closer look into the delivery room. <span class="pub-journal">European Journal of Health Economics</span> 18 (2) 2017, 195–208</li>
+      </ul>
+    </div>
+
+    <!-- 2016 -->
+    <div class="pub-year-group">
+      <div class="pub-year-label">2016</div>
+      <ul class="pub-list">
+        <li>Causal inference from observational data (with S. Listl, R.G. Watt). <span class="pub-journal">Community Dentistry and Oral Epidemiology</span> 44 (5) 2016, 409–415</li>
+      </ul>
+    </div>
+
+    <!-- 2015 -->
+    <div class="pub-year-group">
+      <div class="pub-year-label">2015</div>
+      <ul class="pub-list">
+        <li>A comparison of tooth retention and replacement across 15 countries in the over-50s (with C. Stock, J. Shen, K. Bozorgmehr, S. Listl). <span class="pub-journal">Community Dentistry and Oral Epidemiology</span> 44 (3) 2015, 223–231</li>
+        <li>Ramadan fasting, sex-ratio at birth, and birth weight: No effects on Muslim infants born in Germany. <span class="pub-journal">Economics Letters</span> 137 (2015), 13–16</li>
+        <li>What explains DRG upcoding in neonatology? The roles of financial incentives and infant health (with J. Köberlein). <span class="pub-journal">Journal of Health Economics</span> 43 (2015), 13–26</li>
+        <li>Compulsory Schooling Reforms, Education and Mortality in Twentieth Century Europe (with C. Gathmann, S. Reinhold). <span class="pub-journal">Social Science &amp; Medicine</span> 127 (2015) 74–82</li>
+      </ul>
+    </div>
+
+    <!-- Older publications – collapsible -->
+    <button class="toggle-btn" onclick="toggleOlder(this)">Show earlier publications (2014–1998)</button>
+    <div class="collapsible" id="older-pubs">
+
+      <!-- 2014 -->
+      <div class="pub-year-group">
+        <div class="pub-year-label">2014</div>
+        <ul class="pub-list">
+          <li>Bildungspolitik versus Gesundheitspolitik – Evidenzbasierte Interventionen gegen soziale Ungleichheit in Gesundheit. <span class="pub-journal">Perspektiven der Wirtschaftspolitik</span> 15 (3) 2014, 246–255</li>
+          <li>The Consortium on Health and Ageing: Network of Cohorts in Europe and the United States (CHANCES) project design, population and data harmonization of a large-scale, international study (with P. Boffetta et al.). <span class="pub-journal">European Journal of Epidemiology</span> 29 (12) 2014: 929–936</li>
+        </ul>
+      </div>
+
+      <!-- 2013 -->
+      <div class="pub-year-group">
+        <div class="pub-year-label">2013</div>
+        <ul class="pub-list">
+          <li>The effect of compulsory schooling on health—evidence from biomarkers (with S. Reinhold, E. Kruk). <span class="pub-journal">Journal of Population Economics</span> 26 (2) 2013, 645–672</li>
+          <li>Are anchoring vignettes ratings sensitive to vignette age and sex? (with J. Winter). <span class="pub-journal">Health Economics</span> 22 (1) 2013, 1–13</li>
+          <li>Collateral damage: The German food crisis, educational attainment and labor market outcomes of German post-war cohorts. <span class="pub-journal">Journal of Health Economics</span> 32 (1) 2013, 286–303</li>
+        </ul>
+      </div>
+
+      <!-- 2012 -->
+      <div class="pub-year-group">
+        <div class="pub-year-label">2012</div>
+        <ul class="pub-list">
+          <li>Do workers underreport morbidity? The accuracy of self-reports of chronic conditions (with N. Datta Gupta). <span class="pub-journal">Social Science &amp; Medicine</span> 75 (9) 2012, 1589–94</li>
+          <li>Parental Income and Child Health in Germany (with S. Reinhold). <span class="pub-journal">Health Economics</span> 21 (4) 2012, 562–579</li>
+          <li>Medical Guidelines, Physician Density, and Quality of Care: Evidence from German SHARE Data (with V. Pohl). <span class="pub-journal">European Journal of Health Economics</span> 13, 2012: 635–649</li>
+          <li>Assessment drives learning: The effect of central exit exams on curricular knowledge and mathematical literacy (with K. Schneider, M. Senkbeil, C. Carstensen). <span class="pub-journal">Economics of Education Review</span> 31 (1) 2012, 56–65</li>
+        </ul>
+      </div>
+
+      <!-- 2011 -->
+      <div class="pub-year-group">
+        <div class="pub-year-label">2011</div>
+        <ul class="pub-list">
+          <li>Why young boys stumble: Early tracking, age and gender bias in the German school system (with K. Schneider). <span class="pub-journal">German Economic Review</span> 12 (4) 2011, 371–394</li>
+          <li>Does Schooling Affect Health Behavior? Evidence from the Educational Expansion in Western Germany (with S. Reinhold, M. Salm). <span class="pub-journal">Economics of Education Review</span> 30 (5) 2011, 862–872</li>
+          <li>Changes in Compulsory Schooling and the Causal Effect of Education on Health: Evidence from Germany (with D. Kemptner, S. Reinhold). <span class="pub-journal">Journal of Health Economics</span> 30 (2) 2011, 340–354</li>
+        </ul>
+      </div>
+
+      <!-- 2010 -->
+      <div class="pub-year-group">
+        <div class="pub-year-label">2010</div>
+        <ul class="pub-list">
+          <li>The last year of life in Europe: Initial findings from the SHARE study (with K. Hank). <span class="pub-journal">Ageing &amp; Society</span> 30, 2010, 1–14</li>
+          <li>Health inequalities by education, income, and wealth: a comparison of 11 European countries and the US. <span class="pub-journal">Applied Economics Letters</span> 17 (1) 2010, 87–92</li>
+          <li>Secondary School Fees and the Causal Effect of Schooling on Health Behavior (with S. Reinhold). <span class="pub-journal">Health Economics</span> 19 (8) 2010, 921–938</li>
+          <li>Central exit examinations increase performance… but take the fun out of mathematics (with K. Schneider). <span class="pub-journal">Journal of Population Economics</span> 23, 2010, 497–517</li>
+        </ul>
+      </div>
+
+      <!-- 2009 -->
+      <div class="pub-year-group">
+        <div class="pub-year-label">2009</div>
+        <ul class="pub-list">
+          <li>Educational level and changes in health across Europe: Longitudinal results from SHARE (with M. Avendano, J. Mackenbach). <span class="pub-journal">Journal of European Social Policy</span> 19 (4) 2009, 301–316</li>
+          <li>Healthy Minds in Healthy Bodies. An International Comparison of Education-Related Inequality in Physical Health Among Older Adults. <span class="pub-journal">Scottish Journal of Political Economy</span> 56 (3) 2009, 296–320</li>
+          <li>Health insurance status and physician behavior in Germany. <span class="pub-journal">Journal of Applied Social Science Studies (Schmollers Jahrbuch)</span> 129 (2) 2009, 297–308</li>
+          <li>Isometrische Greifkraft und sozialgerontologische Forschung: Ergebnisse und Analysepotenziale des SHARE und SOEP (with K. Hank, J. Schupp, G. Wagner). <span class="pub-journal">Zeitschrift für Gerontologie &amp; Geriatrie</span> 2/2009, 117–126</li>
+        </ul>
+      </div>
+
+      <!-- 2008 -->
+      <div class="pub-year-group">
+        <div class="pub-year-label">2008</div>
+        <ul class="pub-list">
+          <li>Ressourcen und Anreize im Bildungswesen (with K. Schneider). <span class="pub-journal">Zeitschrift für Erziehungswissenschaft</span> 11 (2) 2008, 234–252</li>
+          <li>Are different measures of self-rated health comparable? An assessment in five European countries (with M. Avendano, J. Mackenbach). <span class="pub-journal">European Journal of Epidemiology</span> 23 (12) 2008, 773–781</li>
+          <li>Self-assessed health, reference levels, and mortality. <span class="pub-journal">Applied Economics</span> 40 (5) 2008, 569–582</li>
+        </ul>
+      </div>
+
+      <!-- 2007 -->
+      <div class="pub-year-group">
+        <div class="pub-year-label">2007</div>
+        <ul class="pub-list">
+          <li>Gender and the Division of Household Labor in Older Couples: A European Perspective (with K. Hank). <span class="pub-journal">Journal of Family Issues</span> 28 (3) 2007: 399–421</li>
+          <li>Fair ranking of teachers (with K. Schneider). <span class="pub-journal">Empirical Economics</span> 32 (2/3) 2007, 411–431</li>
+          <li>Unemployment, life satisfaction, and retrospective error. <span class="pub-journal">Journal of the Royal Statistical Society A</span> 170 (1) 2007, 43–61</li>
+          <li>True health vs. response styles: Exploring cross-country differences in self-reported health. <span class="pub-journal">Health Economics</span> 16 (2) 2007, 163–178</li>
+          <li>Leistungsgerechtere Bezahlung von Lehrern (with K. Schneider). <span class="pub-journal">Recht der Jugend und des Bildungswesens</span> 2007 (1), 83–97</li>
+          <li>Quality of Work and Well-being of Older Employees—Baseline Results from the SHARE Study (with J. Siegrist, M. Wahrendorf, O. v. d. Knesebeck, A. Börsch-Supan). <span class="pub-journal">European Journal of Public Health</span> 17 (1) 2007: 62–68</li>
+        </ul>
+      </div>
+
+      <!-- 2006 -->
+      <div class="pub-year-group">
+        <div class="pub-year-label">2006</div>
+        <ul class="pub-list">
+          <li>Gender Ideology, Division of Housework, and the Geographic Mobility of Families. <span class="pub-journal">Review of Economics of the Household</span> 4 (4) 2006, 299–323 <span class="pub-note">Kanter Award Nominee</span></li>
+        </ul>
+      </div>
+
+      <!-- 2005 -->
+      <div class="pub-year-group">
+        <div class="pub-year-label">2005</div>
+        <ul class="pub-list">
+          <li>Teacher quality and incentives: Theoretical and empirical effects of standards on teacher quality (with W. Richter, K. Schneider). <span class="pub-journal">FinanzArchiv</span> 61 (3) 2005, 298–326</li>
+          <li>The Effect of Central Exit Examinations on Student Achievement: Quasi-experimental Evidence from TIMSS Germany (with K. Schneider, F. Büchel). <span class="pub-journal">Journal of the European Economic Association</span> 3 (5) 2005, 1134–1155</li>
+          <li>Retrospective error in SOEP calendar data: the case of unemployment. <span class="pub-journal">Journal of Applied Social Science Studies (Schmollers Jahrbuch)</span> 125 (1) 2005, 157–165</li>
+          <li>A New Comprehensive and International View on Ageing: Introducing the Survey of Health, Ageing and Retirement in Europe (with A. Börsch-Supan, K. Hank). <span class="pub-journal">European Journal of Ageing</span> 2 (4) 2005, 245–253</li>
+        </ul>
+      </div>
+
+      <!-- 2004 -->
+      <div class="pub-year-group">
+        <div class="pub-year-label">2004</div>
+        <ul class="pub-list">
+          <li>The Welfare Costs of Addiction. <span class="pub-journal">Journal of Applied Social Science Studies (Schmollers Jahrbuch)</span> 124 (3) 2004, 327–353</li>
+          <li>International Differences in Student Achievement: An Economic Perspective (with K. Schneider). <span class="pub-journal">German Economic Review</span> 5 (3) 2004, 357–380</li>
+        </ul>
+      </div>
+
+      <!-- 2003 -->
+      <div class="pub-year-group">
+        <div class="pub-year-label">2003</div>
+        <ul class="pub-list">
+          <li>Die Auswirkungen zentraler Abschlussprüfungen auf die Schulleistung (with F. Büchel, K. Schneider). <span class="pub-journal">Vierteljahrshefte zur Wirtschaftsforschung</span> 72 (2) 2003, 238–251</li>
+          <li>Age, Cohort, and the Slump in Job Satisfaction among West German Workers. <span class="pub-journal">Labour</span> 17 (4) 2003, 489–518</li>
+        </ul>
+      </div>
+
+      <!-- 2002 -->
+      <div class="pub-year-group">
+        <div class="pub-year-label">2002</div>
+        <ul class="pub-list">
+          <li>The Distribution of the German Public-Private Wage Gap. <span class="pub-journal">Labour</span> 16 (2) 2002, 347–381</li>
+        </ul>
+      </div>
+
+      <!-- 2001 -->
+      <div class="pub-year-group">
+        <div class="pub-year-label">2001</div>
+        <ul class="pub-list">
+          <li>Do Germans Save to Leave an Estate? An Examination of the Bequest Motive. <span class="pub-journal">Scandinavian Journal of Economics</span> 103 (3) 2001, 391–414</li>
+        </ul>
+      </div>
+
+      <!-- 2000 -->
+      <div class="pub-year-group">
+        <div class="pub-year-label">2000</div>
+        <ul class="pub-list">
+          <li>Of Rotten Kids and Rawlsian Parents. The Optimal Timing of Intergenerational Transfers. <span class="pub-journal">Journal of Population Economics</span> 13 (1) 2000, 147–157</li>
+        </ul>
+      </div>
+
+      <!-- 1999 -->
+      <div class="pub-year-group">
+        <div class="pub-year-label">1999</div>
+        <ul class="pub-list">
+          <li>Parent-Child Transfers in Germany: A Study of Magnitude and Motivations. <span class="pub-journal">Zeitschrift für Wirtschafts- und Sozialwissenschaften</span> 119 (3) 1999, 429–453</li>
+        </ul>
+      </div>
+
+      <!-- 1998 -->
+      <div class="pub-year-group">
+        <div class="pub-year-label">1998</div>
+        <ul class="pub-list">
+          <li>Beruflich bedingte Umzüge von Doppelverdienern—Eine empirische Analyse mit Daten des SOEP. <span class="pub-journal">Zeitschrift für Soziologie</span> 27 (5), 1998, 358–377 <span class="pub-note">First Prize Best Junior Paper 1984–1998/99 (SOEP)</span></li>
+          <li>Einkommen und berufliche Situation von Doppelverdienern nach Umzügen. <span class="pub-journal">Mitteilungen aus der Arbeitsmarkt- und Berufsforschung</span> 31 (2), 1998, 234–243</li>
+        </ul>
+      </div>
+
+    </div><!-- /collapsible older -->
+
+    <!-- Other publications -->
+    <h3 style="font-family:'Helvetica Neue',Arial,sans-serif; font-size:.95rem; font-weight:700; color:#1a3050; margin: 32px 0 16px; text-transform:uppercase; letter-spacing:.06em;">Other Publications &amp; Book Chapters</h3>
+    <ul class="pub-list">
+      <li>Bildungsbezogene Ungleichheit und Gesundheit. Kapitel 9 in Stiftung Männergesundheit (Hg.) <span class="pub-journal">Junge Männer und ihre Gesundheit. Fünfter Deutscher Männergesundheitsbericht.</span> Gießen 2022: Psychosozial-Verlag. (2022)</li>
+      <li>Melting Pot Kindergarten: Diversität und frühkindlicher Bildungserwerb (with A. Makles, A. Naghavi, K. Schneider). <span class="pub-journal">BUW Output</span> 02/2020, 6–11 (2020)</li>
+      <li>Gewonnene Zeit? Die Zeitverwendung von Männern vor und nach Renteneintritt. In Jürges/Siegrist/Stiehler (Hg.) <span class="pub-journal">Männer und der Übergang in die Rente. Vierter Männergesundheitsbericht.</span> Gießen 2020: Psychosozial-Verlag. (2020)</li>
+      <li>Health insurance coverage and access to care among European elders. Ch. 27 in Börsch-Supan, A. et al. (eds.) <span class="pub-journal">Ageing in Europe – supporting policies for an inclusive society.</span> De Gruyter, Berlin, 2015</li>
+      <li>Social inequalities in oral health (with S. Listl). Ch. 11 in Börsch-Supan, A. et al. (eds.) <span class="pub-journal">Ageing in Europe – supporting policies for an inclusive society.</span> De Gruyter, Berlin, 2015</li>
+      <li>Gesundheit, kognitive Entwicklung und Bildungserfolg. <span class="pub-journal">BUW Output</span> 11/2014, 12–17 (2014)</li>
+      <li>Multimorbidity, incentives, and the use of health services in Europe (with J. Köberlein), in Börsch-Supan, A. et al. (eds.) <span class="pub-journal">Active ageing and solidarity between generations in Europe.</span> De Gruyter, 2013</li>
+      <li>Individual and social determinants of home death (with A. Künn-Nelen), in Börsch-Supan, A. et al. (eds.) <span class="pub-journal">Active ageing and solidarity between generations in Europe.</span> De Gruyter, 2013</li>
+      <li>GKV-Überschüsse als Anlass zu einer wettbewerbsorientierten Neujustierung der Krankenversicherung. <span class="pub-journal">Ifo Schnelldienst</span> 65 (23) 2012, 10–12</li>
+      <li>Comparing the Well-Being of Older Europeans: Introduction (with A. van Soest). <span class="pub-journal">Social Indicators Research</span> 105 (2) 2012, 187–190</li>
+      <li>Disability, Pension Reform and Early Retirement in Germany (with A. Börsch-Supan), in: Wise, D. (ed.) <span class="pub-journal">Social Security and Retirement around the World.</span> University of Chicago Press, 2011</li>
+      <li>Longitudinal Data Collection in Continental Europe: Experiences from SHARE (with A. Börsch-Supan, K. Hank, M. Schröder), in: Harkness, J. et al. (eds.) <span class="pub-journal">Survey Methods in Multinational, Multiregional and Multicultural Contexts.</span> Wiley, 2010</li>
+      <li>Early Retirement, Social Security and Well-Being in Germany (with A. Börsch-Supan), in: Wise, D. (ed.) <span class="pub-journal">Developments in the Economics of Aging.</span> University of Chicago Press, 2009</li>
+      <li>Introduction: empirical research on health, ageing and retirement in Europe (with A. Börsch-Supan, K. Hank, M. Schröder). <span class="pub-journal">Journal of European Social Policy</span> 19 (4) 2009, 293–300</li>
+      <li>Die Erhebung biometrischer Daten im SHARE (with K. Hank, B. Schaan). <span class="pub-journal">Methoden Daten Analysen</span> 3 (1) 2009, 97–108</li>
+      <li>Bildung als soziale Determinante gesundheitlicher Ungleichheit im Alter (with K. Hank). <span class="pub-journal">Public Health Forum</span> 16 (59) 2008, 23–24</li>
+      <li>SHARE - Measuring the Ageing Process in Europe (with A. Börsch-Supan, O. Lipps). <span class="pub-journal">ZUMA-Nachrichten</span> 53, 2003, 96–113</li>
+      <li>Bildung und Wissenschaft. Mehr Mut zu marktorientierten Reformen (with W. Richter). <span class="pub-journal">RWI-Mitteilungen</span> 49 (3/4) 1998, 199–210</li>
+    </ul>
+
+    <!-- Editorships -->
+    <h3 style="font-family:'Helvetica Neue',Arial,sans-serif; font-size:.95rem; font-weight:700; color:#1a3050; margin: 32px 0 16px; text-transform:uppercase; letter-spacing:.06em;">Editorships</h3>
+    <ul class="timeline">
+      <li>
+        <span class="tl-year">2020</span>
+        <span class="tl-content"><em>Männer und der Übergang in die Rente. Vierter Männergesundheitsbericht</em> (Hrsg. von Hendrik Jürges, Johannes Siegrist und Matthias Stiehler). Psychosozial-Verlag Gießen</span>
+      </li>
+      <li>
+        <span class="tl-year">2019–2020</span>
+        <span class="tl-content"><em>B.E. Journal of Economic Analysis and Policy</em>, Editor</span>
+      </li>
+      <li>
+        <span class="tl-year">2017</span>
+        <span class="tl-content"><em>Journal of Economics and Statistics</em>, Guest Editor Special Issue on Empirical Health Economics (with J. Winter)</span>
+      </li>
+      <li>
+        <span class="tl-year">2014–2018</span>
+        <span class="tl-content"><em>B.E. Journal of Economic Analysis and Policy</em>, Editor-in-Chief</span>
+      </li>
+      <li>
+        <span class="tl-year">2011</span>
+        <span class="tl-content"><em>Social Indicators Research</em>, Guest Editor Special Issue on Anchoring Vignettes (with A. v. Soest)</span>
+      </li>
+      <li>
+        <span class="tl-year">2009</span>
+        <span class="tl-content"><em>50+ in Deutschland und Europa: Ergebnisse des Survey of Health, Ageing and Retirement in Europe</em> (with A. Börsch-Supan, K. Hank, M. Schröder). VS Verlag für Sozialwissenschaften, Wiesbaden</span>
+      </li>
+      <li>
+        <span class="tl-year">2009</span>
+        <span class="tl-content"><em>Challenges and Opportunities of Ageing in Europe</em>. Special Issue <em>Journal of European Social Policy</em> 19 (4) 2009 (with A. Börsch-Supan, K. Hank)</span>
+      </li>
+      <li>
+        <span class="tl-year">2008</span>
+        <span class="tl-content"><em>Health, Ageing and Retirement in Europe 2004–2007</em> (with A. Börsch-Supan et al.). Mannheim, MEA</span>
+      </li>
+      <li>
+        <span class="tl-year">2005</span>
+        <span class="tl-content"><em>Health, Ageing and Retirement in Europe. First Results from the Survey of Health, Ageing and Retirement in Europe</em> (with A. Börsch-Supan et al.). Mannheim, MEA</span>
+      </li>
+      <li>
+        <span class="tl-year">2005</span>
+        <span class="tl-content"><em>The Survey of Health, Ageing and Retirement in Europe – Methodology</em> (with A. Börsch-Supan). Mannheim, MEA</span>
+      </li>
+    </ul>
+
+  </div>
+</section>
+
+<!-- Professional Activities -->
+<section id="activities">
+  <div class="section-header"><h2>Professional Activities</h2></div>
+  <div class="section-body">
+
+    <div class="reviewer-group">
+      <h4>Service &amp; Committee Memberships</h4>
+      <ul class="timeline">
+        <li><span class="tl-year">2022–2025</span><span class="tl-content">Chairman, Committee on "Health Economics" of the German Economic Association (VfS)</span></li>
+        <li><span class="tl-year">2020–2021</span><span class="tl-content">Chairman, German Society for Health Economics (dggö)</span></li>
+        <li><span class="tl-year">2018–2024</span><span class="tl-content">Board Member, German Society for Health Economics (dggö)</span></li>
+        <li><span class="tl-year">2017–2020</span><span class="tl-content">Questionnaire Coordinator, Survey of Health, Ageing and Retirement in Europe (SHARE)</span></li>
+        <li><span class="tl-year">2014–2018</span><span class="tl-content">Chairman of Committee on "Health Econometrics", German Society for Health Economics (dggö)</span></li>
+        <li><span class="tl-year">2011–2017</span><span class="tl-content">Area Coordinator Health Care, Survey of Health, Ageing and Retirement in Europe (SHARE)</span></li>
+      </ul>
+    </div>
+
+    <div class="reviewer-group" style="margin-top:24px;">
+      <h4>Reviewer for Journals (selection)</h4>
+      <p style="font-size:.9rem; line-height:1.8; color:#444;">
+        American Journal of Agricultural Economics · American Sociological Review · Applied Economics · Applied Economics Quarterly · B.E. Journal of Economic Analysis and Policy · Biodemography and Social Biology · British Journal of Industrial Relations · Community Dentistry and Oral Epidemiology · Contemporary Economic Policy · Demography · Economica · Economic Bulletin · Economic Journal · Economics and Human Biology · Economics of Education Review · Education Finance &amp; Policy · Empirical Economics · European Economic Review · European Journal of Ageing · European Journal of Health Economics · European Journal of Public Health · European Journal of Sociology · Finanz-Archiv · Forum for Health Economics and Policy · German Economic Review · Health Economics · International Economic Review · International Journal of Manpower · International Statistical Review · Jahrbücher für Nationalökonomie und Statistik · Journal of Applied Econometrics · Journal of Applied Social Science Studies · Journal of Development Studies · Journal of Economics Behavior and Organization · Journal of Health Economics · Journal of Health &amp; Social Behavior · Journal of Human Resources · Journal of Pension Economics and Finance · Journal of Population Aging · Journal of Population Economics · Journal of the Royal Statistical Society A · Kölner Zeitschrift für Soziologie · Labour · Labour Economics · Mathematical Population Studies · Medical Care · Population Studies · Regional Science and Urban Economics · Review of Economics of the Household · Scandinavian Journal of Economics · Social Indicators Research · Social Science &amp; Medicine · Social Science Journal · Small Business Economics · Studies in Educational Evaluation · Survey Research Methods · Zeitschrift für Nationalökonomie und Statistik
+      </p>
+    </div>
+
+    <div class="reviewer-group" style="margin-top:20px;">
+      <h4>Reviewer for Research Foundations</h4>
+      <p style="font-size:.9rem; line-height:1.8; color:#444;">
+        Bundesministerium für Bildung und Forschung (BMBF) · Deutsche Forschungsgemeinschaft (DFG) · Fonds zur Förderung der wissenschaftlichen Forschung (FWF) · German-Israeli Foundation (GIF) · Israel Science Foundation (ISF) · Österreichische Akademie der Wissenschaften (ÖAW) · Österreichische Nationalbank · Schweizerischer Nationalfonds · Stiftung Mercator · Thyssen Stiftung
+      </p>
+    </div>
+
+  </div>
+</section>
+
+<!-- Funding -->
+<section id="funding">
+  <div class="section-header"><h2>Research Funding</h2></div>
+  <div class="section-body">
+
+    <h4 style="font-family:'Helvetica Neue',Arial,sans-serif; font-size:.82rem; font-weight:700; text-transform:uppercase; letter-spacing:.06em; color:#7f8c8d; margin-bottom:14px;">As Principal Investigator or Co-PI</h4>
+    <ul class="funding-list">
+      <li><span class="fund-year">2016</span><span>Segregation, peer effects, and skill development in early childhood. DFG, €250k (with K. Schneider, U Wuppertal)</span></li>
+      <li><span class="fund-year">2014</span><span>Determinants of Cognitive Development in Deprived Environments: Evidence from the West Bank. DFG, €757k (with S. Cahan, Hebrew U; Z. Abdeen, Al-Quds U)</span></li>
+      <li><span class="fund-year">2012</span><span>Determinants of Cognitive Development in Deprived Environments: Evidence from the West Bank. DFG, €552k (with S. Cahan, Hebrew U; Z. Abdeen, Al-Quds U)</span></li>
+      <li><span class="fund-year">2009</span><span>Consortium on Health and Ageing: Network of Cohorts in Europe and the United States (CHANCES). EU 7th Framework Programme, €11.9m (Share: €543k), Coordinator: Paolo Bofetta (IARC)</span></li>
+    </ul>
+
+    <h4 style="font-family:'Helvetica Neue',Arial,sans-serif; font-size:.82rem; font-weight:700; text-transform:uppercase; letter-spacing:.06em; color:#7f8c8d; margin: 24px 0 14px;">Collaboration (EU &amp; Foundation-Funded Projects)</h4>
+    <ul class="funding-list">
+      <li><span class="fund-year">2015</span><span>SHARE-DEV 3: Achieving world-class standards in all SHARE countries. Coordinator: A. Börsch-Supan</span></li>
+      <li><span class="fund-year">2010</span><span>Eine neue Perspektive der empirischen Alternsforschung in Deutschland. Volkswagen-Stiftung, €363k (with A. Börsch-Supan et al.)</span></li>
+      <li><span class="fund-year">2009</span><span>SHARE-M4: Multinational Advancement of Research Infrastructures on Ageing. EU 7th Framework, €5.5m</span></li>
+      <li><span class="fund-year">2009</span><span>SHARE-RV: Analysen zu Alterssicherung, Gesundheit und Familie. Forschungsnetzwerk Alterssicherung, €141k</span></li>
+      <li><span class="fund-year">2008</span><span>SHARE-LEAP: Longitudinal Enhancement and Access Improvement. EU 7th Framework, €3.0m</span></li>
+      <li><span class="fund-year">2007</span><span>SHARE-PREP: Major Upgrade of the SHARE Infrastructure—preparatory phase. EU 7th Framework, €2.5m</span></li>
+      <li><span class="fund-year">2005</span><span>COMPARE: Toolbox for Improving Comparability of Cross-National Survey Data. EU 6th Framework, €1.8m</span></li>
+      <li><span class="fund-year">2005</span><span>SHARE-I3: Integrating Activities to Access the Time Dimension. EU 6th Framework, €5.8m</span></li>
+      <li><span class="fund-year">2005</span><span>SHARELIFE: Employment and health at 50+. EU 6th Framework, €5.0m</span></li>
+      <li><span class="fund-year">2002</span><span>AMANDA: Advanced Multidisciplinary Analyses of New Data on Ageing. EU 5th Framework, €3.0m</span></li>
+    </ul>
+
+  </div>
+</section>
+
+<!-- Teaching -->
+<section id="teaching">
+  <div class="section-header"><h2>Teaching</h2></div>
+  <div class="section-body">
+    <div class="teach-level">
+      <h4>Ph.D. Level</h4>
+      <ul class="teach-list">
+        <li>Difference-in-Differences Designs</li>
+        <li>Applied Econometrics for Health Economists</li>
+        <li>Empirical Methods for Program Evaluation</li>
+        <li>SPSS for Medical Doctoral Students <em>(in German)</em></li>
+      </ul>
+    </div>
+    <div class="teach-level">
+      <h4>M.Sc. Level</h4>
+      <ul class="teach-list">
+        <li>Causal Inference and Research Design</li>
+        <li>Health Economics <em>(in German)</em></li>
+        <li>Insurance Economics <em>(in German)</em></li>
+        <li>Empirical Analysis of Health and Longevity</li>
+        <li>Health Econometrics</li>
+        <li>Introduction to Econometrics <em>(in German)</em></li>
+        <li>Econometrics for Economists and Social Scientists <em>(in German)</em></li>
+        <li>International Economics <em>(in German)</em></li>
+        <li>Public Economics <em>(in German)</em></li>
+        <li>The Economic Rationale for Government <em>(in German)</em></li>
+        <li>Income Tax Reform <em>(in German)</em></li>
+      </ul>
+    </div>
+    <div class="teach-level">
+      <h4>B.Sc. Level</h4>
+      <ul class="teach-list">
+        <li>The German Health Care System <em>(in German)</em></li>
+        <li>Empirical Health Economics <em>(in German)</em></li>
+        <li>Quantitative Methods in Health Care Management <em>(in German)</em></li>
+        <li>Health Economics and Economic Evaluation <em>(in German)</em></li>
+        <li>Insurance Economics <em>(in German)</em></li>
+        <li>Applied Health Economics <em>(in German)</em></li>
+        <li>Current Topics in Health Economics <em>(in German)</em></li>
+        <li>Education Economics <em>(in German)</em></li>
+        <li>Statistics – Regression, ANOVA, Cluster, Factor &amp; Time Series Analysis <em>(in German)</em></li>
+        <li>Labor and Education Economics <em>(in German)</em></li>
+        <li>Introduction to Empirical Economics <em>(in German)</em></li>
+        <li>Statistical Planning Methods <em>(in German)</em></li>
+        <li>Empirical Economics <em>(in German)</em></li>
+        <li>The Economics of Health and Longevity <em>(in German)</em></li>
+        <li>Case Studies in Microeconomic Analysis <em>(in German)</em></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- Contact -->
+<section id="contact">
+  <div class="section-header"><h2>Contact</h2></div>
+  <div class="section-body">
+    <div class="contact-grid">
+      <div class="contact-item">
+        <span class="contact-label">Address</span>
+        <span class="contact-value">
+          University of Wuppertal<br>
+          Schumpeter School of Business and Economics<br>
+          Rainer-Gruenter-Str. 21 (FN)<br>
+          42119 Wuppertal, Germany
+        </span>
+      </div>
+      <div class="contact-item">
+        <span class="contact-label">Email</span>
+        <span class="contact-value"><a href="mailto:juerges@uni-wuppertal.de">juerges@uni-wuppertal.de</a></span>
+      </div>
+      <div class="contact-item">
+        <span class="contact-label">Phone</span>
+        <span class="contact-value">+49-202-439-1385</span>
+      </div>
+      <div class="contact-item">
+        <span class="contact-label">Fax</span>
+        <span class="contact-value">+49-202-439-1384</span>
+      </div>
+      <div class="contact-item">
+        <span class="contact-label">Web</span>
+        <span class="contact-value"><a href="http://juerges.wiwi.uni-wuppertal.de" target="_blank">juerges.wiwi.uni-wuppertal.de</a></span>
+      </div>
+      <div class="contact-item">
+        <span class="contact-label">RePEC</span>
+        <span class="contact-value"><a href="http://ideas.repec.org/e/pju13.html" target="_blank">ideas.repec.org/e/pju13.html</a></span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p>Hendrik Jürges &mdash; University of Wuppertal &mdash; Last updated: November 2025</p>
+</footer>
+
+<script>
+  function toggleOlder(btn) {
+    const panel = document.getElementById('older-pubs');
+    const open = panel.classList.toggle('open');
+    btn.textContent = open
+      ? 'Hide earlier publications (2014–1998)'
+      : 'Show earlier publications (2014–1998)';
+  }
+</script>
+
+</body>
+</html>
